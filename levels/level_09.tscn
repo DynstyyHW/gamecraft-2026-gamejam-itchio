@@ -1,0 +1,70 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/wall.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/breakable_wall.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/target.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/moving_target.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/bumper.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="7"]
+
+[node name="Level09" type="Node2D"]
+script = ExtResource("1")
+level_name = "WORMHOLE"
+tip = "PORTALS KEEP YOUR SPEED AND DIRECTION"
+max_bounces = 6
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(40, 100)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Wall1" parent="Walls" instance=ExtResource("2")]
+position = Vector2(0, 12)
+size = Vector2(320, 4)
+
+[node name="Wall2" parent="Walls" instance=ExtResource("2")]
+position = Vector2(0, 168)
+size = Vector2(320, 4)
+
+[node name="Wall3" parent="Walls" instance=ExtResource("2")]
+position = Vector2(0, 16)
+size = Vector2(4, 152)
+
+[node name="Wall4" parent="Walls" instance=ExtResource("2")]
+position = Vector2(316, 16)
+size = Vector2(4, 152)
+
+[node name="Wall5" parent="Walls" instance=ExtResource("2")]
+position = Vector2(210, 30)
+size = Vector2(96, 5)
+
+[node name="Wall6" parent="Walls" instance=ExtResource("2")]
+position = Vector2(210, 85)
+size = Vector2(96, 5)
+
+[node name="Wall7" parent="Walls" instance=ExtResource("2")]
+position = Vector2(210, 35)
+size = Vector2(5, 50)
+
+[node name="Wall8" parent="Walls" instance=ExtResource("2")]
+position = Vector2(301, 35)
+size = Vector2(5, 50)
+
+[node name="Targets" type="Node2D" parent="."]
+
+[node name="Target1" parent="Targets" instance=ExtResource("4")]
+position = Vector2(270, 75)
+
+[node name="Target2" parent="Targets" instance=ExtResource("4")]
+position = Vector2(85, 120)
+
+[node name="Portals" type="Node2D" parent="."]
+
+[node name="PortalA" parent="Portals" instance=ExtResource("7")]
+position = Vector2(130, 140)
+pair = NodePath("../PortalB")
+
+[node name="PortalB" parent="Portals" instance=ExtResource("7")]
+position = Vector2(235, 60)
+pair = NodePath("../PortalA")

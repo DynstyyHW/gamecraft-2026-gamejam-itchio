@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/wall.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/breakable_wall.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/target.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/moving_target.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/bumper.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="7"]
+
+[node name="Level11" type="Node2D"]
+script = ExtResource("1")
+level_name = "BACKFIRE"
+tip = "THE TARGET IS BEHIND YOU"
+max_bounces = 3
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(150, 92)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Wall1" parent="Walls" instance=ExtResource("2")]
+position = Vector2(0, 12)
+size = Vector2(320, 4)
+
+[node name="Wall2" parent="Walls" instance=ExtResource("2")]
+position = Vector2(0, 168)
+size = Vector2(320, 4)
+
+[node name="Wall3" parent="Walls" instance=ExtResource("2")]
+position = Vector2(0, 16)
+size = Vector2(4, 152)
+
+[node name="Wall4" parent="Walls" instance=ExtResource("2")]
+position = Vector2(316, 16)
+size = Vector2(4, 152)
+
+[node name="Wall5" parent="Walls" instance=ExtResource("2")]
+position = Vector2(120, 62)
+size = Vector2(6, 60)
+
+[node name="Wall6" parent="Walls" instance=ExtResource("2")]
+position = Vector2(120, 56)
+size = Vector2(64, 6)
+
+[node name="Wall7" parent="Walls" instance=ExtResource("2")]
+position = Vector2(120, 122)
+size = Vector2(64, 6)
+
+[node name="Targets" type="Node2D" parent="."]
+
+[node name="Target1" parent="Targets" instance=ExtResource("4")]
+position = Vector2(50, 92)
